@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <div id="mySidenav" class="sidenav">
+            <div class="sidenav-links"></div>
+            <a href="/admin-dashboard" class="sidenav-a ">
+                <img src="media/icons/grid.png" alt="" width="20px" height="20px">
+                Dashboard
+            </a>
+            <a href="#" class="sidenav-a" onclick="toggleDropdown(event)">
+                <i class="fa-solid fa-wallet"></i> 
+                Jobs Control
+            </a>
+            <ul class="dropdown">
+                <li><a href="/admin-jobs-dashboard" class="sidenav-a"><i class="fa-solid fa-eye"></i> View Jobs</a></li>
+                <li><a href="/admin-add-job" class="sidenav-a"><i class="fa-solid fa-plus"></i> Add Job</a></li>
+            </ul>
+            <a href="/admin-blog-dashboard" class="sidenav-a">
+                <img src="media/icons/growth.png" alt="" width="20px" height="20px">
+                Post Blog
+            </a>
+            <a href="/admin-project-dashboard" class="sidenav-a linkActive">
+                
+                <i class="fa-solid fa-chart-simple"></i>
+                Projects
+            </a>
+            <a href="/approve-deposits" class="sidenav-a">
+                <img src="media/icons/money.png" alt="" width="20px" height="20px">
+                Deposits Request
+            </a>
+            <a href="/manage-loans" class="sidenav-a">
+                <i class="fa-solid fa-landmark"></i>
+                Manage Loans
+            </a>
+            <a href="/manage-subscribers" class="sidenav-a">
+                <i class="fa-solid fa-chart-simple"></i>
+                Subscribers
+
+            </a>
+            <a href="/manage-investors" class="sidenav-a">
+                <i class="fa-solid fa-users"></i>
+                Investors
+
+            </a>
+            <a href="/admin-profile" class="sidenav-a">
+                <i class="fa-solid fa-user"></i>
+                Profile
+
+            </a>
+            <a href="/logout" class="sidenav-a">
+                <i class="fa-solid fa-power-off"></i>
+                Logout
+            </a>
+        </div>
+
+        <div id="main">
+            <div class="mainFirst">
+                <div class="mainFirst-left">
+                    <h1>Create Project</h1>
+                    <p>Welcome back, <span>John Doe</span></p>
+                </div>
+            </div>
+
+            <div class="jobCont">
+                <h2>Publish Project</h2>
+
+                <div class="job-form">
+                    <form action="/" method="post">
+                        <div class="project-flex">
+
+                            <div class="job-formInput project-formInput">
+                                <label for="job-title">Project Name</label>
+                                <input type="text" name="job-title" id="job-title" placeholder="Enter Job Title" required>
+                            </div>
+                            <div class="job-formInput project-formInput">
+                                <label for="job-title">Project Manager</label>
+                                <input type="text" name="job-title" id="job-title" placeholder="Enter Job Title" required>
+                            </div>
+                            <div class="job-formInput project-formInput">
+                                <label for="job-title">Client/Stakeholder</label>
+                                <input type="text" name="job-title" id="job-title" placeholder="Enter Job Title" required>
+                            </div>
+                        </div>
+
+                        
+                        
+                       
+                        
+
+                        <div id="toolbar-container">
+                            <span class="ql-formats">
+                                <select class="ql-font"></select>
+                                <select class="ql-size"></select>
+                            </span>
+                            <span class="ql-formats">
+                                <button class="ql-bold"></button>
+                                <button class="ql-italic"></button>
+                                <button class="ql-underline"></button>
+                                <button class="ql-strike"></button>
+                            </span>
+                            <span class="ql-formats">
+                                <select class="ql-color"></select>
+                                <select class="ql-background"></select>
+                            </span>
+                            <span class="ql-formats">
+                                <button class="ql-script" value="sub"></button>
+                                <button class="ql-script" value="super"></button>
+                            </span>
+                            <span class="ql-formats">
+                                <button class="ql-header" value="1"></button>
+                                <button class="ql-header" value="2"></button>
+                                <button class="ql-blockquote"></button>
+                                <button class="ql-code-block"></button>
+                            </span>
+                            <span class="ql-formats">
+                                <button class="ql-list" value="ordered"></button>
+                                <button class="ql-list" value="bullet"></button>
+                                <button class="ql-indent" value="-1"></button>
+                                <button class="ql-indent" value="+1"></button>
+                            </span>
+                            <span class="ql-formats">
+                                <button class="ql-direction" value="rtl"></button>
+                                <select class="ql-align"></select>
+                            </span>
+                            <span class="ql-formats">
+                                <button class="ql-link"></button>
+                                <button class="ql-image"></button>
+                                <button class="ql-video"></button>
+                                <button class="ql-formula"></button>
+                            </span>
+                            <span class="ql-formats">
+                                <button class="ql-clean"></button>
+                            </span>
+                        </div>
+                        <div id="editor" style="height: 200px;">
+                        </div>
+
+                        <div class="project-grid">
+
+                            <div class="job-formInput project-formInput">
+                                <label for="job-title">Start Date</label>
+                                <input type="date" name="job-title" id="job-title" placeholder="Enter Job Title" required>
+                            </div>
+                            <div class="job-formInput project-formInput">
+                                <label for="job-title">End Date</label>
+                                <input type="date" name="job-title" id="job-title" placeholder="Enter Job Title" required>
+                            </div>
+                            <div class="job-formInput project-formInput">
+                                <label for="job-title">Status</label>
+                                <select name="" id="">
+                                    <option value="">Inprogress</option>
+                                    <option value="">Completed</option>
+                                    <option value="">On-hold</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <script
+                        src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+                        <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+                        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+                        <!-- Initialize Quill editor -->
+                        <script>
+                            const quill = new Quill('#editor', {
+                                modules: {
+                                    syntax: true,
+                                    toolbar: '#toolbar-container',
+                                },
+                                placeholder: 'Compose an epic...',
+                                theme: 'snow',
+                            });
+                        </script>
+
+
+                        <div class="job-formBTN">
+                            <button>Publish Project <i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="mainFooter">
+                <p>&#169; SMEN INTERNATIONAL. All rights reserved</p>
+                <p>Crafted by. TECH MAYOR</p>
+
+            </div>
+
+        </div>
+
+        <script>
+            function toggleNav() {
+                let sidenav = document.querySelector("#mySidenav");
+                let main = document.querySelector("#main");
+
+                sidenav.classList.toggle("sidenav-open");
+                main.classList.toggle("main-shifted");
+            }
+        </script>
+     <!-- Add this script at the end of the body tag in job.ejs -->
+    <script>
+        function toggleDropdown(event) {
+            event.preventDefault();
+            const dropdown = event.target.nextElementSibling;
+            if (dropdown.classList.contains('dropdown-open')) {
+                dropdown.classList.remove('dropdown-open');
+            } else {
+                dropdown.classList.add('dropdown-open');
+            }
+        }
+    </script>
+</body>
+
+</html>

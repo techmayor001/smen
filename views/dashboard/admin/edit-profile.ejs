@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div id="mySidenav" class="sidenav">
+        <div class="sidenav-links"></div>
+        <a href="/admin-dashboard" class="sidenav-a ">
+            <img src="media/icons/grid.png" alt="" width="20px" height="20px">
+            Dashboard
+        </a>
+        <a href="#" class="sidenav-a" onclick="toggleDropdown(event)">
+            <i class="fa-solid fa-wallet"></i> 
+            Jobs Control
+        </a>
+        <ul class="dropdown">
+            <li><a href="/admin-jobs-dashboard" class="sidenav-a"><i class="fa-solid fa-eye"></i> View Jobs</a></li>
+            <li><a href="/admin-add-job" class="sidenav-a"><i class="fa-solid fa-plus"></i> Add Job</a></li>
+        </ul>
+        <a href="/admin-blog-dashboard" class="sidenav-a">
+            <img src="media/icons/growth.png" alt="" width="20px" height="20px">
+            Post Blog
+        </a>
+        <a href="/admin-project-dashboard" class="sidenav-a">
+            <i class="fa-solid fa-chart-simple"></i>
+            Projects
+        </a>
+        <a href="/approve-deposits" class="sidenav-a">
+            <img src="media/icons/money.png" alt="" width="20px" height="20px">
+            Deposits Request
+        </a>
+        <a href="/manage-loans" class="sidenav-a">
+            <i class="fa-solid fa-landmark"></i>
+            Manage Loans
+        </a>
+        <a href="/manage-subscribers" class="sidenav-a">
+            <i class="fa-solid fa-chart-simple"></i>
+            Subscribers
+
+        </a>
+        <a href="/manage-investors" class="sidenav-a">
+            <i class="fa-solid fa-users"></i>
+            Investors
+
+        </a>
+        <a href="/admin-profile" class="sidenav-a linkActive">
+            <i class="fa-solid fa-user"></i>
+            Profile
+
+        </a>
+        <a href="/logout" class="sidenav-a">
+            <i class="fa-solid fa-power-off"></i>
+            Logout
+        </a>
+    </div>
+
+    <div id="main">
+        <div class="mainFirst">
+            <div class="mainFirst-left">
+                <h1>Edit Profile</h1>
+                <p>Welcome back, <span>John Doe</span></p>
+            </div>
+        </div>
+
+        <div class="jobCont">
+            <h2>Basic Details</h2>
+
+            <div class="job-form">
+                <form action="/" method="post">
+                    <div class="project-grid">
+
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">First Name</label>
+                            <input type="text" name="admin-firstName" id="admin-firstName" placeholder="Enter First Name" required>
+                        </div>
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">Last Name</label>
+                            <input type="text" name="admin-lastName" id="job-title" placeholder="Enter Last Name" required>
+                        </div>
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">Email Address</label>
+                            <input type="text" name="username" id="job-title" value="admin@gmail.com" readonly>
+                        </div>
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">Birth Day</label>
+                            <input type="date" name="admin-dob" id="job-title" placeholder="Enter Job Title" required>
+                        </div>
+                    </div>
+
+                    <h2 style="margin-top: 50px;">User Details</h2>
+                    <div class="userDetails-grid">
+                        <div class="admin-userDetails">
+                            <div class="userDetails-picture"><img src="media/uploads/applicants-2.jpg" width="100%" height="100%" style="border-radius: 50%;" alt=""></div>
+                            <div class="userDetails-text">
+                                <h4>Ryan David</h4>
+                                <p>Support Analyst</p>
+                            </div>
+
+                            <div class="userDetails-contact">
+                                <span class="span1"><i class="fa-regular fa-envelope"></i> edisonovicial@gmail.com</span>
+                                <span class="span2"><i class="fa-solid fa-phone"></i> +234 123 456 7890</span>
+                            </div>
+                            <div class="userOPT">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="userOPT-list">
+                                <ul>
+                                    <li><a href="#">View Profile</a></li>
+                                    <li><a href="#">Edit Profile</a></li>
+                                    <li><a href="#" style="color: red;">Delete Profile</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="admin-userDetails">
+                            <div class="userDetails-picture"><img src="media/uploads/applicants-2.jpg" width="100%" height="100%" style="border-radius: 50%;" alt=""></div>
+                            <div class="userDetails-text">
+                                <h4>Ryan David</h4>
+                                <p>Support Analyst</p>
+                            </div>
+
+                            <div class="userDetails-contact">
+                                <span class="span1"><i class="fa-regular fa-envelope"></i> edisonovicial@gmail.com</span>
+                                <span class="span2"><i class="fa-solid fa-phone"></i> +234 123 456 7890</span>
+                            </div>
+                            <div class="userOPT">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="userOPT-list">
+                                <ul>
+                                    <li><a href="#">View Profile</a></li>
+                                    <li><a href="#">Edit Profile</a></li>
+                                    <li><a href="#" style="color: red;">Delete Profile</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="admin-userDetails">
+                            <div class="userDetails-picture"><img src="media/uploads/applicants-2.jpg" width="100%" height="100%" style="border-radius: 50%;" alt=""></div>
+                            <div class="userDetails-text">
+                                <h4>Ryan David</h4>
+                                <p>Support Analyst</p>
+                            </div>
+
+                            <div class="userDetails-contact">
+                                <span class="span1"><i class="fa-regular fa-envelope"></i> edisonovicial@gmail.com</span>
+                                <span class="span2"><i class="fa-solid fa-phone"></i> +234 123 456 7890</span>
+                            </div>
+                            <div class="userOPT">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </div>
+                            <div class="userOPT-list">
+                                <ul>
+                                    <li><a href="#">View Profile</a></li>
+                                    <li><a href="#">Edit Profile</a></li>
+                                    <li><a href="#" style="color: red;">Delete Profile</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 style="margin-top: 50px;">Social Links</h2>
+                    <div class="project-grid">
+
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">Instagram Link</label>
+                            <input type="text" name="admin-firstName" id="admin-firstName" placeholder="Enter IG Link">
+                        </div>
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">Twitter Link</label>
+                            <input type="text" name="admin-lastName" id="job-title" placeholder="Enter Twitter  Link" >
+                        </div>
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">Youtube Link</label>
+                            <input type="text" name="username" id="job-title" placeholder="Enter Youtube Link">
+                        </div>
+                        <div class="job-formInput project-formInput">
+                            <label for="job-title">Facebook Link</label>
+                            <input type="text" name="username" id="job-title" placeholder="Enter Facebook Link">
+                        </div>
+                      
+                    </div>
+
+               
+
+
+                    <div class="job-formBTN">
+                        <button>Publish Update <i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+      
+
+      
+
+
+        <div class="mainFooter">
+            <p>&#169; SMEN INTERNATIONAL. All rights reserved</p>
+            <p>Crafted by. TECH MAYOR</p>
+            
+        </div>
+
+    </div>
+    <script>
+        function toggleNav() {
+            let sidenav = document.querySelector("#mySidenav");
+            let main = document.querySelector("#main");
+
+            sidenav.classList.toggle("sidenav-open");
+            main.classList.toggle("main-shifted");
+        }
+        document.querySelector(".userOPT").addEventListener("click", function () {
+            document.querySelector(".userOPT-list").classList.toggle("userOPT-list-open");
+        });
+    </script>
+
+        <!-- Add this script at the end of the body tag in job.ejs -->
+        <script>
+            function toggleDropdown(event) {
+                event.preventDefault();
+                const dropdown = event.target.nextElementSibling;
+                if (dropdown.classList.contains('dropdown-open')) {
+                    dropdown.classList.remove('dropdown-open');
+                } else {
+                    dropdown.classList.add('dropdown-open');
+                }
+            }
+        </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+@media (min-width: 319px) and (max-width: 480px) {
+    /* header{display: none;} */
+    .center-link{display: none;}
+    .right-menu-icon{display: none;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .sidenav{width: 0; background-color: transparent; overflow: hidden;}
+    .sidenav-open {
+        width: 290px !important;
+        overflow-y: auto; /* Ensure scrolling */
+        background-color: white;
+        height: 800px;
+        top: 8.8%;
+        left: 0;
+        border-radius: 0%;
+    }
+    #main {
+        margin-left: 0px;
+    }
+
+/* HANDLING THE ADMIN DASHBOARD FILES FROM THE VIEWS FOLDER IN THE ADMIN FOLDER  */
+.mainFirst{
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 0px;
+    margin-top: 80px;
+    flex-direction: column;
+
+    /* border: 1px solid red; */
+}
+.mainFirst-left{
+    margin-bottom: 20px;
+}
+.mainFirst-right{
+    width: 100%;
+    flex-direction: column;
+}
+
+
+.mainFirst-rightItems{
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+
+/* SECOND MAIN SECTION STARTS HERE  */
+.mainSecond{
+
+
+    display: flex;
+    gap: 3%;
+    margin-top: 10px;
+
+
+    /* border: 2px solid red; */
+
+    flex-direction: column;
+}
+
+.mainSecond-left{
+    height: 300px;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.mainSecond-right{
+    /* height: 400px; */
+    width: 100%;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.mainSecond-items{
+    height: 820px;
+    display: flex;
+    gap: 1%;
+
+
+
+
+
+    flex-direction: column;
+}
+
+.mainSecond-itemsLeft{
+    height: 400px;
+    width: 100%;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3%;
+
+    /* border: 1px solid red; */
+}
+
+.mainSecond-itemsRight{
+    /* border: 1px solid red; */
+    height: 95%;
+    width: 100%;
+    /* padding: 20px; */
+    overflow-y: scroll;
+}
+
+
+
+
+
+/* STYLING THE THIRD MAIN FROM HERE  */
+.mainThird{
+    /* height: 550px; */
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px 20px 120px 20px;
+
+    
+}
+.mainThird-grid{
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+}
+.mainThird-gridItems{
+    border: 1px solid #cad9ee;
+    display: flex;
+    align-items: flex-start;
+    border-radius: 5px;
+
+
+    flex-direction: column;
+}
+
+
+.mainThird-gridItems-left{
+    height: 100%;
+    width: 100%;
+    padding: 10px;
+    align-items: center;
+    gap: 5%;
+}
+
+.mainThird-gridItems-right{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    gap: 5%;
+    padding: 10px;
+}
+
+
+  /* STYLING THE MAINFOURTH FROM HERE  */
+  .mainFourth{
+    /* background-color: white; */
+    /* height: 400px; */
+    margin-top: 20px;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+
+
+
+
+
+
+    flex-direction: column;
+  }
+
+  .mainFourth-left{width: 100%;}
+  .mainFourth-right{width: 100%; margin-top: 20px;}
+
+  
+  .mainFourth-loanBox{
+    
+    margin-top: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .loanPicBox{
+    width: 100%;
+  }
+
+  .viewLoan{
+    width: 50%;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+
+  
+  .mainFooter{
+    flex-direction: column;
+  }
+
+
+
+  /* MAKING THE JOB SECTION RESPONSIVE FROM HERE  */
+  .job-formInput-grid{
+    grid-template-columns: repeat(1,1fr);
+    }
+
+    /* STYLING THE PROJECT SECTION FROM HERE  */
+    .project-flex{
+        display: block;
+    }
+    .project-grid{
+        grid-template-columns: repeat(1,1fr);
+    }
+
+
+
+
+
+
+
+
+
+
+    .depositCont{
+        width: 100%;
+        border-collapse: collapse;
+        overflow: scroll;
+    }
+    .depositction{width: 150px; height: 100%;}
+
+
+
+
+
+    .userDetails-grid{
+        display: grid;
+        grid-template-columns: repeat(1,1fr);
+        gap: 2px;
+    }
+}

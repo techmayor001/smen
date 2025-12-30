@@ -1,0 +1,39 @@
+<header id="header">
+    <nav>
+        <div class="Dash-logo">
+            <span style="font-size:20px;cursor:pointer; color: #818181;" onclick="toggleNav()">&#9776;</span>
+            <a href="#" class="brand-logo">
+                <img src="media/uploads/logo.png" alt="" width="50px" height="50px">
+            </a>
+        </div>
+        <div class="center-link">
+            <a href="">Dashboard</a>
+            <a href="">Portfolio</a>
+            <a href="">Transactions</a>
+        </div>
+        <div class="right-menu-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <img src="media/icons/sun.png" alt="" width="20px" height="20px">
+            <img src="media/icons/grid.png" alt="" width="20px" height="20px">
+            <i class="fa-solid fa-language"></i>
+            <i class="fa-solid fa-bell"></i>
+            <i class="fa-solid fa-user"></i>
+            <div class="user-avata"></div>
+        </div>
+    </nav>
+</header>
+
+
+
+<script>
+    const header = document.getElementById('header');
+
+// Listen for the scroll event
+    window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) { // Adjust this value based on when you want the background to change
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+    });
+</script>

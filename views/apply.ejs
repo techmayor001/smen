@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application - SMEN International</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin-top: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .job-brief {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #192a62;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .success-message {
+            display: none;
+            color: green;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+    <style>
+        .overLay {
+            background: linear-gradient( rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5) ), url('../media/uploads/applyBG.jpg');
+            background-size: contain;
+            position: fixed;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .formCont {
+            height: 650px;
+            width: 30%;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+        }
+        .closeForm{
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            /* background-color: #192a62; */
+            color: #192a62;
+            position: absolute;
+            right: 2%;
+            top: 2%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .closeForm:hover{ background-color: #192a62; color: white;}
+
+
+        @media (min-width: 319px) and (max-width: 480px) {
+            .formCont {
+                height: 650px;
+                width: 90%;
+            }
+            .container {
+                background: #fff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overLay">
+        <div class="formCont">
+            <a href="/career" class="closeForm">
+                <i class="fa-solid fa-xmark"></i>
+            </a>
+            <div class="container">
+                <img src="../media/uploads/logo.png" alt="Company Logo" class="logo">
+                <h2>Job Application</h2>
+                <p class="job-brief">Join SMEN International and be part of a dynamic team. We are looking for
+                    dedicated professionals to contribute to our growing success.</p>
+                <form id="jobApplicationForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position Applied For</label>
+                        <input type="text" id="position" name="position" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cv">Upload CV</label>
+                        <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <button type="submit">Submit Application</button>
+                </form>
+                <p class="success-message" id="successMessage">Your application has been submitted successfully!</p>
+            </div>
+
+            <script>
+                document.getElementById("jobApplicationForm").addEventListener("submit", function (event) {
+                    event.preventDefault();
+                    document.getElementById("successMessage").style.display = "block";
+                    this.reset();
+                });
+            </script>
+
+            </html>
+
+        </div>
+    </div>
+</body>
+
+</html>

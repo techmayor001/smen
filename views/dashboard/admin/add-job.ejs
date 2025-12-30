@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <div id="mySidenav" class="sidenav">
+        <div class="sidenav-links"></div>
+        <a href="/admin-dashboard" class="sidenav-a ">
+            <img src="media/icons/grid.png" alt="" width="20px" height="20px">
+            Dashboard
+        </a>
+        <a href="#" class="sidenav-a linkActive" onclick="toggleDropdown(event)">
+            <i class="fa-solid fa-wallet"></i> 
+            Jobs Control
+        </a>
+        <ul class="dropdown">
+            <li><a href="/admin-jobs-dashboard" class="sidenav-a"><i class="fa-solid fa-eye"></i> View Jobs</a></li>
+            <li><a href="/admin-add-job" class="sidenav-a"><i class="fa-solid fa-plus"></i> Add Job</a></li>
+        </ul>
+        <a href="/admin-blog-dashboard" class="sidenav-a">
+            <img src="media/icons/growth.png" alt="" width="20px" height="20px">
+            Post Blog
+        </a>
+        <a href="/admin-project-dashboard" class="sidenav-a">
+            <i class="fa-solid fa-chart-simple"></i>
+            Projects
+        </a>
+        <a href="/approve-deposits" class="sidenav-a">
+            <img src="media/icons/money.png" alt="" width="20px" height="20px">
+            Deposits Request
+        </a>
+        <a href="/manage-loans" class="sidenav-a">
+            <i class="fa-solid fa-landmark"></i>
+            Manage Loans
+        </a>
+        <a href="/manage-subscribers" class="sidenav-a">
+            <i class="fa-solid fa-chart-simple"></i>
+            Subscribers
+
+        </a>
+        <a href="/manage-investors" class="sidenav-a">
+            <i class="fa-solid fa-users"></i>
+            Investors
+
+        </a>
+        <a href="/admin-profile" class="sidenav-a">
+            <i class="fa-solid fa-user"></i>
+            Profile
+
+        </a>
+        <a href="/logout" class="sidenav-a">
+            <i class="fa-solid fa-power-off"></i>
+            Logout
+        </a>
+    </div>
+
+    <div id="main">
+        <div class="mainFirst">
+            <div class="mainFirst-left">
+                <h1>Job Dashboard</h1>
+                <p>Welcome back, <span>John Doe</span></p>
+            </div>
+        </div>
+
+        <div class="jobCont">
+            <h2>Post Your Job</h2>
+
+            <div class="job-form">
+                <form action="/admin-add-job" method="post" enctype="multipart/form-data">
+                    <div class="job-formInput">
+                        <label for="job-title">Job Title</label>
+                        <input type="text" name="job_title" id="job-title" placeholder="Enter Job Title" required>
+                    </div>
+                    <div class="job-formInput">
+                        <label for="job-desc">Job Description</label>
+                        <textarea name="job_description" id="job-desc" cols="30" rows="10" placeholder="Enter Job Description" required></textarea>
+                    </div>
+                    
+                    <div class="job-formInput">
+                        <label for="job-desc">Job Responsibilities</label>
+                        <div class="job-formReq">
+                            <input type="text" id="userInput" placeholder="Enter Job Title">
+                            <button id="addButton" type="button">Add</button>
+                        </div>
+                        <div id="inputContainer"></div>
+                    </div>
+                    <div class="job-formInput">
+                        <label for="job-desc">Job Requirements</label>
+                        <div class="job-formReq">
+                            <input type="text" id="userInput1" placeholder="Enter Job Title">
+                            <button id="addButton1" type="button">Add</button>
+                        </div>
+                        <div id="inputContainer1"></div>
+                    </div>
+                    
+                    <div class="job-formInput-grid">
+                        <div class="job-formInput">
+                            <label for="job-title">Job Type</label>
+                            <select name="job_type" id="" required>
+                                <option value="Contract" >Contract</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Full Time">Full Time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Part Time">Part Time</option>
+                            </select>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Industry</label>
+                            <input type="text" name="job_industry" id="job-title" placeholder="Enter Salary" required>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Offered Salary</label>
+                            <input type="text" name="job_salary" id="job-title" placeholder="Enter Job Title" required>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Qualification</label>
+                            <input type="text" name="job_qualification" id="job-title" placeholder="Enter Qualification" required>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job_deadline">Application Deadline</label>
+                            <input type="date" name="job_deadline" id="job-title" placeholder="Enter Deadline" required>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job_experience">Working Experince</label>
+                            <select name="job_experience" id="">
+                                <option value="0 - 1Year">0 - 1Year</option>
+                                <option value="1 - 3Years">1 - 3Years</option>
+                                <option value="3 - 5Years">3 - 5Years</option>
+                            </select>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Vacancies</label>
+                            <select name="vacancies" id="">
+                                <option value="0 - 5">0 - 5</option>
+                                <option value="5 - 10">5 - 10</option>
+                                <option value="10 - 15">10 - 15 </option>
+                            </select>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Priority</label>
+                            <select name="priority" id="">
+                                <option value="Normal">Normal</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Gender Requirement</label>
+                            <select name="gender_req" id="">
+                                <option value="No Preference">No Preferences</option>
+                                <option value="Female Only">Female Only</option>
+                                <option value="Male Only">Male Only</option>
+                            </select>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Language</label>
+                            <input type="text" name="job_lang" id="job-title" placeholder="Enter Language" required>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">Country</label>
+                            <input type="text" name="job_country" id="job-title" placeholder="Enter Country" required>
+                        </div>
+
+                        <div class="job-formInput">
+                            <label for="job-title">City</label>
+                            <input type="text" name="job_city" id="job-title" placeholder="Enter City" required>
+                        </div>
+                        <div class="job-formInput">
+                            <label for="job-title">Upload Cover</label>
+                            <input type="file" name="jobcover" multiple>
+                        </div>
+
+                    </div>
+                    <div class="job-formBTN">
+                        <button>Post A Job <i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+      
+
+      
+
+
+        <div class="mainFooter">
+            <p>&#169; SMEN INTERNATIONAL. All rights reserved</p>
+            <p>Crafted by. TECH MAYOR</p>
+            
+        </div>
+
+    </div>
+    <script>
+        function toggleNav() {
+            let sidenav = document.querySelector("#mySidenav");
+            let main = document.querySelector("#main");
+
+            sidenav.classList.toggle("sidenav-open");
+            main.classList.toggle("main-shifted");
+        }
+
+        
+    </script>
+    <!-- Add this script at the end of the body tag in job.ejs -->
+    <script>
+        function toggleDropdown(event) {
+            event.preventDefault();
+            const dropdown = event.target.nextElementSibling;
+            if (dropdown.classList.contains('dropdown-open')) {
+                dropdown.classList.remove('dropdown-open');
+            } else {
+                dropdown.classList.add('dropdown-open');
+            }
+        }
+    </script>
+
+<script>
+    // JavaScript to handle the button click event and create new inputs
+    document.getElementById('addButton').addEventListener('click', function() {
+        var userInput = document.getElementById('userInput').value;  // Get the typed content
+
+        if (userInput) {
+            // Create a new input field
+            var newInput = document.createElement('input');
+            newInput.type = 'text';
+            newInput.value = userInput;
+            newInput.name = "job_responsibility";
+            newInput.className = 'dynamic-input';  // Add a class to make it initially invisible
+
+            // Add the new input field to the container
+            document.getElementById('inputContainer').appendChild(newInput);
+            
+            // Make the input field visible
+            newInput.style.display = 'block';
+
+            // Clear the user input field
+            document.getElementById('userInput').value = '';
+        }
+    });
+</script>
+<script>
+    // JavaScript to handle the button click event and create new inputs
+    document.getElementById('addButton1').addEventListener('click', function() {
+        var userInput = document.getElementById('userInput1').value;  // Get the typed content
+
+        if (userInput) {
+            // Create a new input field
+            var newInput = document.createElement('input');
+            newInput.type = 'text';
+            newInput.value = userInput;
+            newInput.name = "job_requirements";
+            newInput.className = 'dynamic-input';  // Add a class to make it initially invisible
+
+            // Add the new input field to the container
+            document.getElementById('inputContainer1').appendChild(newInput);
+            
+            // Make the input field visible
+            newInput.style.display = 'block';
+
+            // Clear the user input field
+            document.getElementById('userInput1').value = '';
+        }
+    });
+</script>
+</body>
+</html>

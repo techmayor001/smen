@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <%- include('partials/header') %>
+
+        <div id="mySidenav" class="sidenav">
+            <div class="sidenav-links"></div>
+            <a href="/admin-dashboard" class="sidenav-a linkActive">
+                <img src="media/icons/grid.png" alt="" width="20px" height="20px">
+                Dashboard
+            </a>
+            <a href="#" class="sidenav-a" onclick="toggleDropdown(event)">
+                <i class="fa-solid fa-wallet"></i> 
+                Jobs Control
+            </a>
+            <ul class="dropdown">
+                <li><a href="/admin-jobs-dashboard" class="sidenav-a"><i class="fa-solid fa-eye"></i> View Jobs</a></li>
+                <li><a href="/admin-add-job" class="sidenav-a"><i class="fa-solid fa-plus"></i> Add Job</a></li>
+            </ul>
+            <a href="/admin-blog-dashboard" class="sidenav-a">
+                <img src="media/icons/growth.png" alt="" width="20px" height="20px">
+                Post Blog
+            </a>
+            <a href="/admin-project-dashboard" class="sidenav-a">
+                <i class="fa-solid fa-chart-simple"></i>
+                Projects
+            </a>
+            <a href="/approve-deposits" class="sidenav-a">
+                <img src="media/icons/money.png" alt="" width="20px" height="20px">
+                Deposits Request
+            </a>
+            <a href="/manage-loans" class="sidenav-a">
+                <i class="fa-solid fa-landmark"></i>
+                Manage Loans
+            </a>
+            <a href="/manage-subscribers" class="sidenav-a">
+                <i class="fa-solid fa-chart-simple"></i>
+                Subscribers
+
+            </a>
+            <a href="/manage-investors" class="sidenav-a">
+                <i class="fa-solid fa-users"></i>
+                Investors
+
+            </a>
+            <a href="/admin-profile" class="sidenav-a">
+                <i class="fa-solid fa-user"></i>
+                Profile
+
+            </a>
+            <a href="/logout" class="sidenav-a">
+                <i class="fa-solid fa-power-off"></i>
+                Logout
+            </a>
+        </div>
+
+        <div id="main">
+            <div class="mainFirst">
+                <div class="mainFirst-left">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, <span>John Doe</span></p>
+                </div>
+
+                <div class="mainFirst-right">
+                    <div class="mainFirst-rightItems">
+                        <p style="color: #667791;">Total Invested</p>
+                        <h2>&#8358; 0.00</h2>
+                    </div>
+                    <div class="mainFirst-rightItems">
+                        <p style="color: #667791;">Loan Approved</p>
+                        <h2>&#8358; 0.00</h2>
+                    </div>
+                    <div class="mainFirst-rightItems">
+                        <p style="color: #667791;">Pending Funds</p>
+                        <h2>&#8358; 0.00</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mainSecond">
+                <div class="mainSecond-left">
+                    <p class="msL-tp">Your portfolio value has been grown by</p>
+                    <h4>0.00%</h4>
+                    <p class="msLP">in the last 30 days</p>
+                </div>
+                <div class="mainSecond-right">
+                    <div class="mainSecond-rightHeading">
+                        <h4>Recent Transactions</h4>
+                        <h4>Subscribers</h4>
+                    </div>
+                    <div class="mainSecond-items">
+                        <div class="mainSecond-itemsLeft">
+                            <div class="mainSecond-itemsLeft-box">
+                                <p><i class="fa-solid fa-suitcase"></i>  Posted Jobs</p>
+                                <h4><%= JobList.length %></h4>
+                            </div>
+                            <div class="mainSecond-itemsLeft-box itemsBox">
+                                <p><i class="fa-solid fa-users"></i> Applicants</p>
+                                <h4>0</h4>
+                            </div>
+                            <div class="mainSecond-itemsLeft-box itemsBox">
+                                <p><i class="fa-solid fa-message"></i> Subscribers</p>
+                                <h4>
+                                    <%= emailList.length %>
+                                </h4>
+                            </div>
+
+                        </div>
+                        <div class="mainSecond-itemsRight">
+                            <table>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                </tr>
+                                <%emailList.forEach(function(email){%>
+                                    <tr>
+                                        <td><%= email.subscriber_list %></td>
+                                        <td><button class="tbBTN"><a href="mailto:someone@example.com">Send Mail</a></button></td>
+                                    </tr>
+                                <%})%>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mainThird">
+                <h2>Recent Applicants</h2>
+                <div class="mainThird-grid">
+                    <div class="mainThird-gridItems">
+                        <div class="mainThird-gridItems-left">
+                            <div class="appicantPicture">
+                                <img src="media/uploads/applicants-1.jpg" alt="" width="100%" height="100%">
+                            </div>
+
+                            <div class="mainThird-gridItems-leftText">
+                                <h4>John Doe</h4>
+                                <p id="jobTitle">IT Speciaalist</p>
+                                <div class="mainThird-icons">
+                                    <p><i class="fa-solid fa-location-dot"></i> USA</p>
+                                    <p><i class="fa-solid fa-clock"></i> Part Time</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mainThird-gridItems-right">
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-eye"></i>
+                                 <span class="tooltiptext">View Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-check"></i>
+                                 <span class="tooltiptext">Approve Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-xmark"></i>
+                                 <span class="tooltiptext">Reject Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-trash"></i>
+                                 <span class="tooltiptext">Delete Application</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="mainThird-gridItems">
+                        <div class="mainThird-gridItems-left">
+                            <div class="appicantPicture">
+                                <img src="media/uploads/applicants-2.jpg" alt="" width="100%" height="100%">
+                            </div>
+
+                            <div class="mainThird-gridItems-leftText">
+                                <h4>John Carter</h4>
+                                <p id="jobTitle">UI/UX</p>
+                                <div class="mainThird-icons">
+                                    <p><i class="fa-solid fa-location-dot"></i> USA</p>
+                                    <p><i class="fa-solid fa-clock"></i> Part Time</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mainThird-gridItems-right">
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-eye"></i>
+                                 <span class="tooltiptext">View Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-check"></i>
+                                 <span class="tooltiptext">Approve Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-xmark"></i>
+                                 <span class="tooltiptext">Reject Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-trash"></i>
+                                 <span class="tooltiptext">Delete Application</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="mainThird-gridItems">
+                        <div class="mainThird-gridItems-left">
+                            <div class="appicantPicture">
+                                <img src="media/uploads/applicants-3.jpg" alt="" width="100%" height="100%">
+                            </div>
+
+                            <div class="mainThird-gridItems-leftText">
+                                <h4>John Carter</h4>
+                                <p id="jobTitle">UI/UX</p>
+                                <div class="mainThird-icons">
+                                    <p><i class="fa-solid fa-location-dot"></i> USA</p>
+                                    <p><i class="fa-solid fa-clock"></i> Part Time</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mainThird-gridItems-right">
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-eye"></i>
+                                 <span class="tooltiptext">View Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-check"></i>
+                                 <span class="tooltiptext">Approve Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-xmark"></i>
+                                 <span class="tooltiptext">Reject Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-trash"></i>
+                                 <span class="tooltiptext">Delete Application</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="mainThird-gridItems">
+                        <div class="mainThird-gridItems-left">
+                            <div class="appicantPicture">
+                                <img src="media/uploads/applicants-4.jpg" alt="" width="100%" height="100%">
+                            </div>
+
+                            <div class="mainThird-gridItems-leftText">
+                                <h4>John Carter</h4>
+                                <p id="jobTitle">UI/UX</p>
+                                <div class="mainThird-icons">
+                                    <p><i class="fa-solid fa-location-dot"></i> USA</p>
+                                    <p><i class="fa-solid fa-clock"></i> Part Time</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mainThird-gridItems-right">
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-eye"></i>
+                                 <span class="tooltiptext">View Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-check"></i>
+                                 <span class="tooltiptext">Approve Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-xmark"></i>
+                                 <span class="tooltiptext">Reject Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-trash"></i>
+                                 <span class="tooltiptext">Delete Application</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="mainThird-gridItems">
+                        <div class="mainThird-gridItems-left">
+                            <div class="appicantPicture">
+                                <img src="media/uploads/applicants-5.jpg" alt="" width="100%" height="100%">
+                            </div>
+
+                            <div class="mainThird-gridItems-leftText">
+                                <h4>John Carter</h4>
+                                <p id="jobTitle">UI/UX</p>
+                                <div class="mainThird-icons">
+                                    <p><i class="fa-solid fa-location-dot"></i> USA</p>
+                                    <p><i class="fa-solid fa-clock"></i> Part Time</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mainThird-gridItems-right">
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-eye"></i>
+                                 <span class="tooltiptext">View Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-check"></i>
+                                 <span class="tooltiptext">Approve Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-xmark"></i>
+                                 <span class="tooltiptext">Reject Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-trash"></i>
+                                 <span class="tooltiptext">Delete Application</span>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="mainThird-gridItems">
+                        <div class="mainThird-gridItems-left">
+                            <div class="appicantPicture">
+                                <img src="media/uploads/applicants-2.jpg" alt="" width="100%" height="100%">
+                            </div>
+
+                            <div class="mainThird-gridItems-leftText">
+                                <h4>John Carter</h4>
+                                <p id="jobTitle">UI/UX</p>
+                                <div class="mainThird-icons">
+                                    <p><i class="fa-solid fa-location-dot"></i> USA</p>
+                                    <p><i class="fa-solid fa-clock"></i> Part Time</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mainThird-gridItems-right">
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-eye"></i>
+                                 <span class="tooltiptext">View Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-check"></i>
+                                 <span class="tooltiptext">Approve Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-xmark"></i>
+                                 <span class="tooltiptext">Reject Application</span>
+                            </div>
+                            <div class="mainThird-gridItems-icons tooltip">
+                                <i class="fa-solid fa-trash"></i>
+                                 <span class="tooltiptext">Delete Application</span>
+                            </div>
+                        </div>
+                    </div> 
+                </div>
+                
+            </div>
+
+            <div class="mainFourth">
+                <div class="mainFourth-left">
+                    <h2>Investors</h2>
+                    <div class="investors-table">
+                        <table>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                            <tr>
+                                <td>John Ben</td>
+                                <td>Johnben@gmail.com</td>
+                                <td><a href=""><i class="fa-solid fa-eye"></i></a></td>
+                                <td class="invest-action">
+                                    <a href=""><i class="fa-solid fa-check"></i></a>
+                                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>John Ben</td>
+                                <td>Johnben@gmail.com</td>
+                                <td><a href=""><i class="fa-solid fa-eye"></i></a></td>
+                                <td class="invest-action">
+                                    <a href=""><i class="fa-solid fa-check"></i></a>
+                                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>John Ben</td>
+                                <td>Johnben@gmail.com</td>
+                                <td><a href=""><i class="fa-solid fa-eye"></i></a></td>
+                                <td class="invest-action">
+                                    <a href=""><i class="fa-solid fa-check"></i></a>
+                                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>John Ben</td>
+                                <td>Johnben@gmail.com</td>
+                                <td><a href=""><i class="fa-solid fa-eye"></i></a></td>
+                                <td class="invest-action">
+                                    <a href=""><i class="fa-solid fa-check"></i></a>
+                                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>John Ben</td>
+                                <td>Johnben@gmail.com</td>
+                                <td><a href=""><i class="fa-solid fa-eye"></i></a></td>
+                                <td class="invest-action">
+                                    <a href=""><i class="fa-solid fa-check"></i></a>
+                                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>John Ben</td>
+                                <td>Johnben@gmail.com</td>
+                                <td><a href=""><i class="fa-solid fa-eye"></i></a></td>
+                                <td class="invest-action">
+                                    <a href=""><i class="fa-solid fa-check"></i></a>
+                                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>John Ben</td>
+                                <td>Johnben@gmail.com</td>
+                                <td><a href=""><i class="fa-solid fa-eye"></i></a></td>
+                                <td class="invest-action">
+                                    <a href=""><i class="fa-solid fa-check"></i></a>
+                                    <a href=""><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="mainFourth-right">
+                    <h2>Loan Request</h2>
+                    <div class="mainFourth-loanBox">
+                        <div class="loanPicBox">
+                            <div class="loanIMG"></div>
+                            <div class="loanText">
+                                <span class="requestLoan">Loan</span> |
+                                <span class="requestLoan-date">Date: 01/02/2025</span>
+                                <h4>John Ben</h4>
+                            </div>
+                        </div>
+                        <div class="viewLoan">
+                            <button class="viewLoanBTN">View Loan</button>
+                        </div>
+                    </div>
+                    <div class="mainFourth-loanBox">
+                        <div class="loanPicBox">
+                            <div class="loanIMG"></div>
+                            <div class="loanText">
+                                <span class="requestLoan">Loan</span> |
+                                <span class="requestLoan-date">Date: 01/02/2025</span>
+                                <h4>John Ben</h4>
+                            </div>
+                        </div>
+                        <div class="viewLoan">
+                            <button class="viewLoanBTN">View Loan</button>
+                        </div>
+                    </div>
+                    <div class="mainFourth-loanBox">
+                        <div class="loanPicBox">
+                            <div class="loanIMG"></div>
+                            <div class="loanText">
+                                <span class="requestLoan">Loan</span> |
+                                <span class="requestLoan-date">Date: 01/02/2025</span>
+                                <h4>John Ben</h4>
+                            </div>
+                        </div>
+                        <div class="viewLoan">
+                            <button class="viewLoanBTN">View Loan</button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div class="mainFooter">
+                <p>&#169; SMEN INTERNATIONAL. All rights reserved</p>
+                <p>Crafted by. TECH MAYOR</p>
+                
+            </div>
+
+        </div>
+
+        <script>
+            function toggleNav() {
+                let sidenav = document.querySelector("#mySidenav");
+                let main = document.querySelector("#main");
+
+                sidenav.classList.toggle("sidenav-open");
+                main.classList.toggle("main-shifted");
+            }
+        </script>
+
+    <!-- Add this script at the end of the body tag in job.ejs -->
+    <script>
+        function toggleDropdown(event) {
+            event.preventDefault();
+            const dropdown = event.target.nextElementSibling;
+            if (dropdown.classList.contains('dropdown-open')) {
+                dropdown.classList.remove('dropdown-open');
+            } else {
+                dropdown.classList.add('dropdown-open');
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>
